@@ -1,65 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Course Explorer</title>
+    
+    <!--this is the title -->
+    <title>Course Explorer</title> 
+    
+    <!-- Links to the style.css-->
     <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
 
+<!--This is the maining heading displayed at the top of the page -->
 <h1>Course Explorer</h1>
 
-<!-- LOAD JSON -->
+<!-- LOAD JSON Section -->
 <section class="load-section">
+    <!-- header for load courses-->
     <h2>Load Courses (JSON)</h2>
     <input type="file" id="fileInput" accept=".json">
+    <!-- File upload button that allows the user to select a JSON file.
+         id="fileInput" lets JavaScript access this element.
+         accept=".json" restricts files to .json only. -->
+
     <p id="errorMsg" class="error"></p>
+    <!-- Empty paragraph used for displaying error messages such as "invalid file".
+         id="errorMsg" makes it accessible for JavaScript.
+         class="error" allows CSS to style the error text. -->
 </section>
 
 <!-- FILTER + SORT BAR -->
 <section class="filter-section">
+    <!-- subheading for filtering tools-->
     <h2>Sort and Filter</h2>
 
     <label>Department:
         <select id="filterDepartment"></select>
+         <!-- Dropdown list that will be filled with departments after loading the JSON -->
     </label>
 
     <label>Level:
         <select id="filterLevel"></select>
+        <!-- Dropdown for course levels (100, 200, 300...) -->
     </label>
 
     <label>Credits:
         <select id="filterCredits"></select>
+        <!-- Dropdown for credits (e.g. 0.5, 1.0, 3 credits) -->
     </label>
 
     <label>Instructor:
         <select id="filterInstructor"></select>
+        <!-- Dropdown for filtering by instructor name -->
     </label>
 
     <label>Sort By:
         <select id="sortBy">
+            <!-- Dropdown that lets the user sort the course list -->
+
             <option value="none">None</option>
+            <!-- Default: no sorting applied -->
+
             <option value="idAZ">ID (A–Z)</option>
+            <!-- Sorts courses by ID in ascending alphabetical order -->
+
             <option value="idZA">ID (Z–A)</option>
+            <!-- Sorts courses by ID in reverse alphabetical order -->
+
             <option value="titleAZ">Title (A–Z)</option>
+            <!-- Sort courses alphabetically by title -->
+
             <option value="titleZA">Title (Z–A)</option>
+            <!-- Reverse alphabetical sort by title -->
+
             <option value="semEarliest">Semester (Earliest first)</option>
+            <!-- Sorts by semester code (e.g., 2023F < 2024W) -->
+
             <option value="semLatest">Semester (Latest first)</option>
+            <!-- Sorts by semester with latest shown first -->
         </select>
     </label>
 </section>
 
 <!-- MAIN CONTENT -->
 <div class="container">
+<!-- A container that holds both the course list and the course details side by side -->
 
     <div id="courseList" class="course-list"></div>
+    <!-- This empty div will be filled by JavaScript with a list of course cards/items -->
 
     <div id="courseDetails" class="course-details">
+        <!-- Section that shows detailed info for the selected course -->
+
         <p>Select a course to view details.</p>
+        <!-- Default text shown before the user clicks a course -->
     </div>
 
 </div>
 
 <script src="script.js"></script>
+<!-- Links the JavaScript file that handles all logic:
+     - reading JSON file
+     - populating filters
+     - displaying course list
+     - sorting and filtering
+     - showing course details -->
+
 </body>
 </html>
